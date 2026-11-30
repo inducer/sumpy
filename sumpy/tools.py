@@ -1142,6 +1142,8 @@ def run_opencl_fft(
         if app.inplace:
             raise RuntimeError("inplace FFT is not supported by pyvkfft")
         elif app.r2c and inverse:
+            # After the real-to-complex FFT, n is needed for the inverse FFT.
+            assert n is not None
             output_array = tga.empty(
                 queue, (*input_array.shape[:-1], n),
                 dtype=np.finfo(input_array.dtype).dtype,
