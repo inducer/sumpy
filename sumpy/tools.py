@@ -1141,18 +1141,21 @@ def run_opencl_fft(
         # VkFFT writes every entry of its output, so zero-filled arrays are not needed.
         if app.inplace:
             raise RuntimeError("inplace FFT is not supported by pyvkfft")
-        elif app.r2c and inverse:
-            # After the real-to-complex FFT, n is needed for the inverse FFT.
-            assert n is not None
-            output_array = tga.empty(
-                queue, (*input_array.shape[:-1], n),
-                dtype=np.finfo(input_array.dtype).dtype,
-                allocator=actx.allocator)
-        elif app.r2c:
-            output_array = tga.empty(
-                queue, (*input_array.shape[:-1], input_array.shape[-1] // 2 + 1),
-                dtype=to_complex_dtype(input_array.dtype),
-                allocator=actx.allocator)
+
+        if app.r2c:
+            if inverse:
+                # After the real-to-complex FFT, n is needed for the inverse FFT.
+                if n is None:
+                    raise ValueError("n must be supplied for inverse FFTs")
+                output_array = tga.empty(
+                    queue, (*input_array.shape[:-1], n),
+                    dtype=np.finfo(input_array.dtype).dtype,
+                    allocator=actx.allocator)
+            else:
+                output_array = tga.empty(
+                    queue, (*input_array.shape[:-1], input_array.shape[-1] // 2 + 1),
+                    dtype=to_complex_dtype(input_array.dtype),
+                    allocator=actx.allocator)
         else:
             # FIXME: All very imperative. FFT functionality should move into the actx?
             output_array = tga.empty(
