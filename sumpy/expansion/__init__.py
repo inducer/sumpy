@@ -449,7 +449,7 @@ class FullExpansionTermsWrangler(ExpansionTermsWrangler):
         axis_permutation = list(reversed(range(self.dim)))
 
         def mi_key(ident: MultiIndex | DerivativeIdentifier) -> tuple[int, ...]:
-            if isinstance(ident, DerivativeIdentifier):  # ruff:ignore[if-else-block-instead-of-if-exp]
+            if isinstance(ident, DerivativeIdentifier):  # ruff:ignore[if-else-assignment-to-same-variable]
                 mi = ident.mi
             else:
                 mi = ident
@@ -641,7 +641,7 @@ class LinearPDEBasedExpansionTermsWrangler(ExpansionTermsWrangler):
         from sumpy.diff_op import DerivativeIdentifier
 
         def mi_key(ident: MultiIndex | DerivativeIdentifier) -> tuple[int, ...]:
-            if isinstance(ident, DerivativeIdentifier):  # ruff:ignore[if-else-block-instead-of-if-exp]
+            if isinstance(ident, DerivativeIdentifier):  # ruff:ignore[if-else-assignment-to-same-variable]
                 mi = ident.mi
             else:
                 mi = ident

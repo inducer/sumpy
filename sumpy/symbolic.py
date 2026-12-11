@@ -158,13 +158,13 @@ def _coeff_isneg(a: Basic) -> bool:
 
 
 if TYPE_CHECKING or USE_SYMENGINE:
-    def UnevaluatedExpr(x: T) -> T:  # ruff:ignore[invalid-function-name]
+    def UnevaluatedExpr(x: T) -> T:  # ruff:ignore[non-lowercase-function-name]
         return x
 else:
     try:
         from sympy import UnevaluatedExpr
     except ImportError:
-        def UnevaluatedExpr(x):  # ruff:ignore[invalid-function-name]
+        def UnevaluatedExpr(x):  # ruff:ignore[non-lowercase-function-name]
             return x
 
 
@@ -268,7 +268,7 @@ def checked_cse(exprs, symbols=None):
 # {{{ solve_lu
 
 def _solve_lu_forward_substitution(
-        L: Matrix,  # ruff: ignore[invalid-argument-name]
+        L: Matrix,  # ruff: ignore[non-lowercase-parameter-name]
         b: Matrix,
         postprocess: Callable[[Basic], Basic],
     ) -> Matrix:
@@ -289,7 +289,7 @@ def _solve_lu_forward_substitution(
 
 
 def _solve_lu_backward_substitution(
-        U: Matrix,  # ruff: ignore[invalid-argument-name]
+        U: Matrix,  # ruff: ignore[non-lowercase-parameter-name]
         b: Matrix,
         postprocess: Callable[[Basic], Basic],
     ) -> Matrix:
@@ -310,8 +310,8 @@ def _solve_lu_backward_substitution(
 
 
 def solve_lu(
-        L: Matrix,  # ruff: ignore[invalid-argument-name]
-        U: Matrix,  # ruff: ignore[invalid-argument-name]
+        L: Matrix,  # ruff: ignore[non-lowercase-parameter-name]
+        U: Matrix,  # ruff: ignore[non-lowercase-parameter-name]
         permutation: Sequence[tuple[int, int]],
         b: Matrix, *,
         postprocess: Callable[[Basic], Basic] | None = None,
@@ -501,7 +501,7 @@ class SympyLikeToPymbolicMixin:
         super().__init__()
         self.symbols = symbols
 
-    def map_Symbol(self, expr: Symbol) -> Expression:  # ruff: ignore[invalid-function-name]
+    def map_Symbol(self, expr: Symbol) -> Expression:  # ruff: ignore[non-lowercase-function-name]
         # NOTE: do not be tempted to use SpatialConstant.from_sympy() here: that
         # uses the current symbolic backend, not necessarily sympy
         if (isinstance(expr, self.sym.Symbol)
@@ -510,13 +510,13 @@ class SympyLikeToPymbolicMixin:
 
         return super().map_Symbol(expr)
 
-    def map_Pow(self, expr: Pow) -> Expression:  # ruff: ignore[invalid-function-name]
+    def map_Pow(self, expr: Pow) -> Expression:  # ruff: ignore[non-lowercase-function-name]
         if expr.exp == -1:
             return 1 / self.rec_arith(expr.base)
         else:
             return super().map_Pow(expr)
 
-    def map_Mul(self, expr: Mul) -> Expression:  # ruff: ignore[invalid-function-name]
+    def map_Mul(self, expr: Mul) -> Expression:  # ruff: ignore[non-lowercase-function-name]
         num_args: list[ArithmeticExpression] = []
         den_args: list[ArithmeticExpression] = []
         for child in expr.args:
@@ -586,7 +586,7 @@ if HAS_SYMENGINE:
             else:
                 return super().map_Constant(expr)
 
-        def map_ImaginaryUnit(self, expr: object) -> Expression:  # ruff: ignore[invalid-function-name]
+        def map_ImaginaryUnit(self, expr: object) -> Expression:  # ruff: ignore[non-lowercase-function-name]
             if not self.symbols:
                 return super().map_Complex(expr)
 
@@ -691,10 +691,10 @@ _SympyBesselJ = BesselJ
 _SympyHankel1 = Hankel1
 
 if not TYPE_CHECKING and USE_SYMENGINE:
-    def BesselJ(*args):   # ruff:ignore[invalid-function-name]
+    def BesselJ(*args):   # ruff:ignore[non-lowercase-function-name]
         return sympify(_SympyBesselJ(*args))
 
-    def Hankel1(*args):   # ruff:ignore[invalid-function-name]
+    def Hankel1(*args):   # ruff:ignore[non-lowercase-function-name]
         return sympify(_SympyHankel1(*args))
 
 # }}}
