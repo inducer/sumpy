@@ -171,7 +171,7 @@ class BesselJvvp1(lp.ScalarCallable):
         yield ("40-sumpy-bessel", BESSEL_PREAMBLE)
 
 
-class Hankel1_01(lp.ScalarCallable):  # ruff:ignore[invalid-class-name]
+class Hankel1_01(lp.ScalarCallable):  # ruff:ignore[non-camel-case-class-name]
     @override
     def with_types(self,
                    arg_id_to_dtype: Mapping[int | str, LoopyType],
@@ -303,7 +303,7 @@ class BesselDerivativeReplacer(CSECachingIdentityMapper[P]):
 
             # AS (9.1.31)
             # https://dlmf.nist.gov/10.6.7
-            if order >= 0:  # ruff:ignore[if-else-block-instead-of-if-exp]
+            if order >= 0:  # ruff:ignore[if-else-assignment-to-same-variable]
                 order_str = f"{order}"
             else:
                 order_str = f"m{-order}"

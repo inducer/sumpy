@@ -564,7 +564,7 @@ def make_identity_diff_op(
         is *True*, then the last dimension of the multi-index is time.
     """
 
-    if time_dependent:  # ruff:ignore[if-else-block-instead-of-if-exp]
+    if time_dependent:  # ruff:ignore[if-else-assignment-to-same-variable]
         mi = tuple([0]*(ninput + 1))
     else:
         mi = tuple([0]*ninput)
