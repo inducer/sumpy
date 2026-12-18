@@ -249,7 +249,7 @@ def checked_cse(exprs, symbols=None):
         new_assign_dict[name.name] = val
     max_new = _get_assignments_in_maxima(new_assign_dict)
 
-    with open("check.mac", "w") as outf:
+    with open("check.mac", "w", encoding="utf-8") as outf:
         outf.write("ratprint:false;\n")
         outf.write(f"{max_old}\n\n")
         outf.write(f"{max_new}\n")
